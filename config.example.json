@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "病案首页主要诊断偏离度实时预警系统配置",
+  "description": "配置文件模板 - 包含所有可配置的选项及其默认值",
+  "type": "object",
+  "properties": {
+    "deviation": {
+      "type": "object",
+      "description": "偏离度检测配置",
+      "properties": {
+        "cautionThreshold": {
+          "type": "number",
+          "description": "注意级别 Z-score 阈值（默认 1.0）",
+          "default": 1.0,
+          "minimum": 0,
+          "maximum": 10
+        },
+        "alertThreshold": {
+          "type": "number",
+          "description": "警告级别 Z-score 阈值（默认 2.0）",
+          "default": 2.0,
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": ["cautionThreshold", "alertThreshold"]
+    },
+    "database": {
+      "type": "object",
+      "description": "数据库配置",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "SQLite 数据库路径（默认 stats.db）",
+          "default": "stats.db"
+        },
+        "autoCreate": {
+          "type": "boolean",
+          "description": "数据库不存在时自动创建",
+          "default": true
+        }
+      }
+    },
+    "dataValidation": {
+      "type": "object",
+      "description": "数据验证配置",
+      "properties": {
+        "minSamples": {
+          "type": "integer",
+          "description": "病组最小样本量（低于此值不计算标准差）",
+          "default": 5,
+          "minimum": 1
+        },
+        "allowInvalidRecords": {
+          "type": "boolean",
+          "description": "是否允许导入无效记录（仅生成警告）",
+          "default": true
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "description": "日志配置",
+      "properties": {
+        "level": {
+          "type": "string",
+          "description": "日志级别（debug/info/warn/error）",
+          "default": "info",
+          "enum": ["debug", "info", "warn", "error"]
+        },
+        "directory": {
+          "type": "string",
+          "description": "日志文件目录（默认 logs/）",
+          "default": "logs"
+        },
+        "maxFiles": {
+          "type": "integer",
+          "description": "保留的最大日志文件数",
+          "default": 7
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "description": "性能配置",
+      "properties": {
+        "csvStreamThreshold": {
+          "type": "integer",
+          "description": "CSV 文件流式处理行数阈值（默认 5000）",
+          "default": 5000,
+          "minimum": 1000
+        },
+        "batchSize": {
+          "type": "integer",
+          "description": "批量处理每批数量",
+          "default": 1000,
+          "minimum": 100
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "description": "报告生成配置",
+      "properties": {
+        "defaultTitle": {
+          "type": "string",
+          "description": "默认报告标题",
+          "default": "病案首页主要诊断偏离度检测报告"
+        },
+        "outputDirectory": {
+          "type": "string",
+          "description": "报告输出目录",
+          "default": "data"
+        },
+        "includeCharts": {
+          "type": "boolean",
+          "description": "是否在 HTML 报告中包含图表",
+          "default": true
+        }
+      }
+    }
+  },
+  "required": ["deviation", "database", "logging"],
+  "additionalProperties": false
+}
